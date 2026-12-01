@@ -1,0 +1,19 @@
+name: Host Stream Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run host NAL/RTP test
+        run: |
+          mkdir -p build
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -Isrc tests/test_stream_host.cpp -o build/test_stream_host
+          ./build/test_stream_host > build/sample_out.h264
+          ls -lh build/sample_out.h264
